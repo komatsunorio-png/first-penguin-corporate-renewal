@@ -83,3 +83,25 @@
     fades.forEach(function (el) { el.classList.add('is-in'); });
   }
 })();
+
+/* news: year filter */
+(function(){
+  var btns=document.querySelectorAll('.year-filter__btn');
+  var sel=document.querySelector('[data-year-select]');
+  var list=document.querySelector('.news-box .news-list');
+  if(!list||(!btns.length&&!sel))return;
+  var empty=document.querySelector('.news-empty');
+  function apply(y){
+    var shown=0;
+    list.querySelectorAll('li').forEach(function(li){
+      var t=li.querySelector('time');
+      var ok=y==='all'||(t&&t.getAttribute('datetime').slice(0,4)===y);
+      li.hidden=!ok; if(ok)shown++;
+    });
+    if(empty)empty.hidden=shown>0;
+    btns.forEach(function(b){var on=b.dataset.year===y;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    if(sel)sel.value=y;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.year);});});
+  if(sel)sel.addEventListener('change',function(){apply(sel.value);});
+})();

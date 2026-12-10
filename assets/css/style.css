@@ -720,3 +720,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .stats .stat{padding:12px 14px}
   .stats .stat strong{font-size:22px}
 }
+
+/* news: year filter buttons */
+.year-filter__btn{display:block;padding:5px 16px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-family:var(--en);font-size:12px;font-weight:500;color:inherit;cursor:pointer}
+.year-filter__btn:hover{border-color:var(--acc);color:var(--acc)}
+.year-filter__btn.is-active{background:var(--acc);border-color:var(--acc);color:var(--white)}
+.news-empty{padding:40px 0;text-align:center;color:var(--sub)}
+
+.news-list li[hidden],.news-empty[hidden]{display:none!important}
