@@ -703,3 +703,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .contact-panel__action .btn{width:100%;max-width:320px}
 .btn--gmail{margin-top:-6px}
 .gmail-note{display:block;max-width:300px;font-size:12px!important;line-height:1.7;color:var(--sub)}
+.sp-mail-note{display:none}
+@media (max-width:767px){
+  .btn--gmail,.gmail-note{display:none!important}
+  .sp-mail-note{display:block;max-width:300px;font-size:12px!important;line-height:1.7;color:var(--sub)}
+}
